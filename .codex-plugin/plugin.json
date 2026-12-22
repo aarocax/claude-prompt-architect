@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Claude Prompt Architect",
     "shortDescription": "Prompts precisos para Claude",
-    "longDescription": "Ingeniero sénior de prompts para Claude. Crea, optimiza, audita y compara prompts; construye y valida contextos de proyecto y prepara auditorías de requisitos. Incluye evaluación reproducible y mejora iterativa, sin integraciones externas. Disponible bajo demanda para Claude.ai, Claude Code y Claude API; usa fuentes oficiales de Anthropic, ejemplos y criterios verificables.",
+    "longDescription": "Crea, optimiza, audita y compara prompts espec\u00edficos para Claude. Entrega prompts completos y directamente utilizables sin sustituciones manuales por defecto. Disponible bajo demanda para Claude.ai, Claude Code y Claude API; sin integraciones externas ni ejecuci\u00f3n de Claude por iniciativa propia.",
     "developerName": "Plugin owner",
     "category": "Productivity",
     "capabilities": [],
@@ -13,8 +13,8 @@
     ]
   },
   "name": "claude-prompt-architect",
-  "version": "1.1.0",
-  "description": "Ingeniero sénior de prompts para Claude. Crea, optimiza, audita y compara prompts; construye y valida contextos de proyecto y prepara auditorías de requisitos. Incluye evaluación reproducible y mejora iterativa, sin integraciones externas.",
+  "version": "2.4.1",
+  "description": "Especialista en ingenier\u00eda de prompts para Claude. Crea, optimiza, audita y compara prompts completos, listos para utilizar en Claude.ai, Claude Code o Claude API. Disponible bajo demanda, sin integraciones externas.",
   "author": {
     "name": "Plugin owner"
   },

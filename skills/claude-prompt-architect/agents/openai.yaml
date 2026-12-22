@@ -1,6 +1,9 @@
 interface:
   display_name: Claude Prompt Architect
-  short_description: Crea y mejora prompts para Claude bajo demanda
-  default_prompt: "Crea un prompt optimizado para Claude a partir de esta idea: "
+  short_description: Crea prompts completos para Claude, listos para pegar
+  default_prompt: 'Crea un prompt completo y listo para pegar en Claude a partir de
+    esta petición: '
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
 policy:
   allow_implicit_invocation: false

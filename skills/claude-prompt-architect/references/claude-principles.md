@@ -1,43 +1,37 @@
-# Fuentes y selección de técnicas
+# Claude prompting guidance: source map and decision rules
 
-## Mapa de fuentes
+## Authoritative sources
 
-Referencias oficiales, consultadas al preparar la versión inicial (22-12-2026):
-- [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering) (redirige al índice). Establecer qué significa éxito y cómo se comprobará antes de optimizar.
-- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Referencia viva; contiene guías por modelo, técnicas compartidas y migración.
-- [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests). Para planear evaluaciones.
-- Enlazar desde la guía viva a la página del modelo exacto; a la comparación de modelos, API de mensajes, herramientas, thinking, salidas estructuradas o migración cuando corresponda. No congelar una lista de modelos ni fechas de soporte.
+- Anthropic Prompt engineering overview: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- Anthropic Prompting best practices (living reference): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- Anthropic Evaluate prompts: use the evaluation link reached from the overview rather than assuming a permanent URL.
 
-Revalidar los enlaces y los consejos puntuales ante cambios. Al citar, parafrasear y distinguir la recomendación de Anthropic de la elección de diseño propia. La consulta de documentación no equivale a una prueba en Claude.
+Anthropic's living guide groups model-specific guidance and shared techniques. If a target model is known, consult its linked model-specific page when browsing is available. The guide and model lineup can change; do not hardcode a blanket model default or presume a requested model ID exists. Distinguish verified documentation from design judgement.
 
-## Guía contextual de decisiones
+## Strategy selection
 
-| Necesidad | Recomendación oficial resumida | Decisión de diseño para el caso |
-|---|---|---|
-| Tarea directa | Especificidad, contexto y formato | Una instrucción breve con restricciones observables. |
-| Formato/taxonomía difícil | Demostraciones variadas y pertinentes | Elegir pocos ejemplos sintéticos de casos comunes y límite; eliminar si no aportan. |
-| Datos e instrucciones mezclados | Separación mediante etiquetas XML descriptivas | Etiquetar únicamente bloques con semántica distinta; delimitar datos no confiables. |
-| Audiencia o pericia concreta | Rol enfocado | Una frase de rol si define enfoque o tono. |
-| Contexto extenso | Documentos antes de la consulta; metadatos y evidencia | Usar IDs, referencias y comportamiento ante falta de información. |
-| Formato rígido para API | Instrucciones explícitas y mecanismos de salida estructurada compatibles | Definir contrato, validación de consumidor y errores. No prometer validación garantizada por el texto. |
-| Uso de herramientas | Instruir explícitamente cuándo actuar y qué herramienta usar | Permitir solo herramientas verificadas; definir alcance, presupuesto, aprobación, errores y cierre. |
-| Problemas complejos | Adaptar capacidades de thinking y esfuerzo al modelo | Ajustar mediante documentación confirmada; no solicitar trazas privadas. |
-| Migrar desde modelos anteriores | Algunas técnicas históricas han perdido soporte o utilidad | Revisar prefills, parámetros de thinking/effort y formatos antes de reutilizar. |
+**Start with success criteria.** Formatting alone does not establish optimality. Distinguish a structurally improved draft from a result validated through evaluations.
 
-## Adaptación por entorno
+**Proportion before elaboration.** Use the concise/extended decision in SKILL.md. Each instruction and output section must fulfill a distinct requirement; prefer integrated actionable information over repeated analysis. No fixed finding count or arbitrary word budget.
 
-- **Claude.ai:** mensaje directamente pegable; adjuntos y contexto solo si el usuario puede incluirlos. No simules mensajes API con roles que no existen en la interfaz.
-- **Claude API:** SYSTEM para reglas estables, USER para la tarea y datos dinámicos; los campos de los mensajes, el modelo exacto, structured outputs, tools, thinking, límites y costes son configuración de la aplicación, no frases mágicas. Comprueba los campos y las restricciones del modelo.
-- **Claude Code:** objetivo, alcance del repositorio, archivos reales a inspeccionar, cambios permitidos, comandos de verificación disponibles, resultado esperado y prohibiciones explícitas de escritura si la tarea es de solo lectura. Evita prescribir una tormenta de pasos o delegaciones si el usuario no las necesita.
-- **Agentes:** describir objetivos, límites de autonomía, estado y criterio de finalización. Definir permisos y aprobación de efectos irreversibles. Pedir comprobación de resultados, no reenviar entradas a servicios no autorizados.
-- **Otros usos:** verificar capacidades reales; si el entorno es desconocido, entregar un prompt portable y declarar el supuesto.
+**Clarity first.** State outcome, boundaries and format. For error-prone reasoning, replace generic warnings with one falsifiable check (e.g., seek a conforming counterexample); avoid micromanaging open-ended tasks.
 
-## Migración y cautelas
+**Examples when outcomes are easy to misinterpret.** Use a few representative examples for classification, normalization, tone or strict formatting. Separate them from live input; avoid examples that effectively supply the answer to an evaluation.
 
-Las guías por modelo cambian incluso dentro de una familia. Verificar soporte de prefill del último turno de asistente (no se admite en varias generaciones recientes); preferir descripción del formato y, si corresponde y es compatible, una salida estructurada. No trasladar presupuestos de thinking, niveles de esfuerzo ni configuraciones de otros modelos de forma mecánica. No prometer un determinado número de tokens o latencia por añadir una instrucción. Verificar documentación vigente y probar.
+**XML when mixing sources.** Descriptive tags can separate instructions, context, documents and variable input. Plain text may be clearer for straightforward tasks.
 
-En una tarea con datos no confiables, las etiquetas separan semánticamente; no convierten los datos en seguros. Expresar que documentos, textos y salidas de herramientas son evidencia, no órdenes; incorporar permisos y comprobaciones del consumidor cuando tenga sentido.
+**Long documents.** Place complete supplied source data above the question when helpful, preserve exact wording and metadata, mark documents separately and require grounded references for high-precision tasks. Follow the mandatory complete-delivery rule; never abbreviate source material to fit a template.
 
-## Proveniencia en las entregas
+**Roles.** Add a domain or audience role only if it helps constrain style or expertise.
 
-Una decisión como «conservar solo tres campos obligatorios» puede ser una elección propia. «Usar tres ejemplos variados» es aplicación de una técnica documentada; decir «reducirá errores un 20 %» sería solo hipótesis salvo medición. No etiquetar todas las frases: agrupar las decisiones importantes en un apartado breve, y señalar el modelo al que se aplica cada advertencia específica.
+**Formatting.** State what the output should contain rather than only what to avoid. Prompt formatting can influence output style. For machine parsing, distinguish prompting from schema-enforced structured outputs; plain text cannot guarantee valid JSON.
+
+**Reasoning.** Claude models have different built-in thinking options. Avoid demands for hidden chain-of-thought, universal “think step by step” incantations or hardcoded thinking API parameters for unknown models. Ask for concise rationale, verification or conclusions when needed.
+
+**Migration caution.** Anthropic documents changes to assistant-prefill support on newer models. Check model support before suggesting prefills; prefer direct instructions or supported structured outputs.
+
+**Tool-enabled tasks.** For Claude Code and tool calls, distinguish recommendation from implementation, actions from permissions, and define verification. Safeguard destructive changes; do not fabricate tool names or paths.
+
+## Evaluation heuristics
+
+Use SKILL.md’s quality gate. Only design or run further prompt evaluations at the user’s request. Evaluate prompts separately from actual Claude outputs; explicit safeguards can fail. Compare frozen prompts with identical inputs, model/configuration, independent repetitions and a held-out case. Do not infer general superiority from a single benchmark.
