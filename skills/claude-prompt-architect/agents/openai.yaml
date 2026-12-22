@@ -1,0 +1,6 @@
+interface:
+  display_name: Claude Prompt Architect
+  short_description: Crea y mejora prompts para Claude bajo demanda
+  default_prompt: "Crea un prompt optimizado para Claude a partir de esta idea: "
+policy:
+  allow_implicit_invocation: false
